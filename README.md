@@ -24,6 +24,9 @@
   <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=akibaco-sbur&layout=compact&card_width=400">
   <img alt="Top Languages" width="400" height="160" src="https://github-readme-stats.vercel.app/api/top-langs/?username=akibaco-sbur&layout=compact&card_width=400">
 </picture>
+
 <br><br>
+
 ![My trail](ghost-contrib.svg)
+
 <br><br>
