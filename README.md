@@ -6,7 +6,7 @@
 
 ## About Me
 
-3DCG作ったりインタラクティブアート作ってます。ハード制作、設計もします。<br>上のお化けはlight-mode/dark-modeで動き方が変わります。かわいいでしょ。
+3DCG作ったりインタラクティブアート作ってます。ハード制作、設計もします。<br>上のお化けはlight-mode/dark-modeで動き方が変わります。
 
 ## Skills
 
@@ -25,8 +25,4 @@
   <img alt="Top Languages" width="400" height="160" src="https://github-readme-stats.vercel.app/api/top-langs/?username=akibaco-sbur&layout=compact&card_width=400">
 </picture>
 
-<br><br>
-
 ![My trail](ghost-contrib.svg)
-
-<br><br>

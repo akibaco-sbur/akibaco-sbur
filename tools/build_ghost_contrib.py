@@ -56,17 +56,18 @@ CELL, GAP, PITCH = 12, 4, 16
 OX, OY = 48, 40
 CW, CH = 940, 200
 LEVEL_FILL = ["#ebedf0", "#9be9a8", "#40c463", "#30a14e", "#216e39"]
-T = 88.0
+T = 88.1
 STEP = 0.18
-W0 = 2.0                                # walk starts after the reset phase
-VISIT = [W0 + s * STEP for s in range(len(DAYS))]   # per step index
+W0 = 3.5                                # walk starts after the reset phase + a pause
+ENTER_T = 1.2                           # ghost glides in from the left first
+VISIT = [W0 + ENTER_T + s * STEP for s in range(len(DAYS))]   # per step index
 WALK_END = VISIT[-1]                    # 68.6
 GLIDE_END = WALK_END + 2.0              # 70.6, at the wait position
 BANG_ON = WALK_END + 4.0                # 72.6, "!" pops over the ghost
 WAIT_END = WALK_END + 5.0               # 73.6, ghost starts descending
-DESC_END = WALK_END + 7.0               # 75.6, ghost reaches the legend row
-TRAVERSE_END = WALK_END + 14.0          # 82.6, legend sweep finished
-OUT_END = WALK_END + 16.0               # 84.6, ghost gone
+DESC_END = WALK_END + 6.6               # 75.6, ghost reaches the legend row
+TRAVERSE_END = WALK_END + 12.6          # 82.6, legend sweep finished
+OUT_END = WALK_END + 14.6               # 84.6, ghost gone
 FLIP_STAGGER = 0.004
 FLIP_DUR = 0.5
 FLIP_T = [STEP_OF[i] * FLIP_STAGGER for i in range(len(DAYS))]  # per cell index
@@ -287,17 +288,17 @@ legend_svg = '<g id="legend">' + "".join(legend_parts) + "</g>"
 
 # ---------- CSS ----------
 css = []
-css.append(".halo{opacity:0;animation:haloA 88s linear infinite}")
+css.append(".halo{opacity:0;animation:haloA 88.1s linear infinite}")
 css.append("@keyframes haloA{0%{opacity:0}0.8%{opacity:.55}2.2%{opacity:0}100%{opacity:0}}")
-css.append(".flip{transform-box:fill-box;transform-origin:center;animation:flipA 88s linear infinite}")
+css.append(".flip{transform-box:fill-box;transform-origin:center;animation:flipA 88.1s linear infinite}")
 css.append(f"@keyframes flipA{{0%{{transform:rotateX(0deg)}}{pct(FLIP_DUR / 2):.3f}%{{transform:rotateX(90deg)}}{pct(FLIP_DUR):.3f}%{{transform:rotateX(0deg)}}100%{{transform:rotateX(0deg)}}}}")
 for i in range(len(DAYS)):
     v = VISIT[STEP_OF[i]]
     css.append(f".d{i}{{animation-delay:{v:.3f}s}}")
     css.append(f".f{i}{{animation-delay:{FLIP_T[i]:.3f}s}}")
-    css.append(f".s{i}{{animation:sk{i} 88s linear infinite}}")
+    css.append(f".s{i}{{animation:sk{i} 88.1s linear infinite}}")
     if DAYS[i][1] > 0:
-        css.append(f".l{i}{{opacity:0;transform-box:fill-box;transform-origin:center;animation:lk{i} 88s linear infinite}}")
+        css.append(f".l{i}{{opacity:0;transform-box:fill-box;transform-origin:center;animation:lk{i} 88.1s linear infinite}}")
 for i, (d, lv) in enumerate(DAYS):
     swp = pct(FLIP_T[i] + FLIP_DUR / 2)
     pre = max(swp - 0.02, 0.0)
@@ -315,19 +316,19 @@ for i, (d, lv) in enumerate(DAYS):
 for j, lv in enumerate((0, 1, 2, 3, 4)):
     r = RST[j]; p = PASS_COLOR[j]
     swp_r = pct(r + FLIP_DUR / 2); swp_p = pct(p + FLIP_DUR / 2)
-    css.append(f".cg{j}{{transform-box:fill-box;transform-origin:center;animation:ck{j} 88s linear infinite}}")
+    css.append(f".cg{j}{{transform-box:fill-box;transform-origin:center;animation:ck{j} 88.1s linear infinite}}")
     css.append(f"@keyframes ck{j}{{0%{{transform:rotateX(0deg)}}{pct(r):.3f}%{{transform:rotateX(0deg)}}{pct(r + 0.25):.3f}%{{transform:rotateX(90deg)}}{pct(r + 0.5):.3f}%{{transform:rotateX(0deg)}}{pct(p):.3f}%{{transform:rotateX(0deg)}}{pct(p + 0.25):.3f}%{{transform:rotateX(90deg)}}{pct(p + 0.5):.3f}%{{transform:rotateX(0deg)}}100%{{transform:rotateX(0deg)}}}}")
-    css.append(f".cr{j}{{animation:crk{j} 88s linear infinite}}")
+    css.append(f".cr{j}{{animation:crk{j} 88.1s linear infinite}}")
     css.append(f"@keyframes crk{j}{{0%{{opacity:0}}{max(swp_r - 0.02, 0):.3f}%{{opacity:0}}{swp_r:.3f}%{{opacity:1}}{max(swp_p - 0.02, 0):.3f}%{{opacity:1}}{swp_p:.3f}%{{opacity:0}}100%{{opacity:0}}}}")
     if lv > 0:
-        css.append(f".cl{j}{{opacity:0;animation:clk{j} 88s linear infinite}}")
+        css.append(f".cl{j}{{opacity:0;animation:clk{j} 88.1s linear infinite}}")
         css.append(f"@keyframes clk{j}{{0%{{opacity:1}}{max(swp_r - 0.02, 0):.3f}%{{opacity:1}}{swp_r:.3f}%{{opacity:0}}{max(swp_p - 0.02, 0):.3f}%{{opacity:0}}{swp_p:.3f}%{{opacity:1}}100%{{opacity:1}}}}")
 for j, lv in enumerate((0, 1, 2, 3, 4)):
     if lv == 0: continue
     p = PASS_LEAF[j]
-    css.append(f".sh{j}{{opacity:0;animation:shk{j} 88s linear infinite}}")
+    css.append(f".sh{j}{{opacity:0;animation:shk{j} 88.1s linear infinite}}")
     css.append(f"@keyframes shk{j}{{0%{{opacity:0}}{pct(p):.3f}%{{opacity:0}}{pct(p + 0.2):.3f}%{{opacity:.55}}{pct(p + 0.7):.3f}%{{opacity:0}}100%{{opacity:0}}}}")
-    css.append(f".sl{j}{{transform-box:fill-box;transform-origin:center;animation:slk{j} 88s linear infinite}}")
+    css.append(f".sl{j}{{transform-box:fill-box;transform-origin:center;animation:slk{j} 88.1s linear infinite}}")
     if j == 1:
         css.append(f"@keyframes slk{j}{{0%{{opacity:0;transform:translateY(-12px) scale(.2)}}{pct(RST_A):.3f}%{{opacity:0;transform:rotateX(90deg)}}{pct(RST_A + 0.5):.3f}%{{opacity:1;transform:rotateX(0deg)}}{pct(p):.3f}%{{opacity:1;transform:translateY(0) scale(1)}}{pct(p + 0.6):.3f}%{{opacity:0;transform:translateY(-12px) scale(.2)}}100%{{opacity:0;transform:translateY(-12px) scale(.2)}}}}")
     else:
@@ -336,8 +337,8 @@ for j, lv in enumerate((0, 1, 2, 3, 4)):
 # ghost path: reset, walk, glide, wait with '!', legend sweep, out
 stops = []
 gx0, gy0 = ghost_xy(ORDER[0])
-stops.append(f"0%{{transform:translate({gx0}px,{gy0}px)}}")
-stops.append(f"{pct(W0):.3f}%{{transform:translate({gx0}px,{gy0}px)}}")
+stops.append(f"0%{{transform:translate({gx0 - 34}px,{gy0}px)}}")
+stops.append(f"{pct(W0):.3f}%{{transform:translate({gx0 - 34}px,{gy0}px)}}")
 for s, ci in enumerate(ORDER):
     gx, gy = ghost_xy(ci)
     stops.append(f"{pct(VISIT[s]):.3f}%{{transform:translate({gx}px,{gy}px)}}")
@@ -348,10 +349,10 @@ stops.append(f"{pct(DESC_END):.3f}%{{transform:translate({TRAV_X0}px,{TRAV_Y}px)
 stops.append(f"{pct(TRAVERSE_END):.3f}%{{transform:translate({TRAV_X1}px,{TRAV_Y}px)}}")
 stops.append(f"{pct(OUT_END):.3f}%{{transform:translate({TRAV_X1 - 24}px,{TRAV_Y + 8}px)}}")
 stops.append(f"100%{{transform:translate({TRAV_X1 - 24}px,{TRAV_Y + 8}px)}}")
-css.append(".gmove{animation:gpath 88s linear infinite,gfade 88s linear infinite}")
+css.append(".gmove{animation:gpath 88.1s linear infinite,gfade 88.1s linear infinite}")
 css.append("@keyframes gpath{" + "".join(stops) + "}")
-css.append(f"@keyframes gfade{{0%{{opacity:0}}{pct(W0):.3f}%{{opacity:0}}{pct(W0) + 0.01:.3f}%{{opacity:1}}{pct(TRAVERSE_END):.3f}%{{opacity:1}}{pct(OUT_END):.3f}%{{opacity:0}}100%{{opacity:0}}}}")
-css.append(".bang{opacity:0;transform-box:fill-box;transform-origin:50% 100%;animation:bangA 88s linear infinite}")
+css.append(f"@keyframes gfade{{0%{{opacity:0}}{pct(W0):.3f}%{{opacity:0}}{pct(W0 + 0.6):.3f}%{{opacity:1}}{pct(TRAVERSE_END):.3f}%{{opacity:1}}{pct(OUT_END):.3f}%{{opacity:0}}100%{{opacity:0}}}}")
+css.append(".bang{opacity:0;transform-box:fill-box;transform-origin:50% 100%;animation:bangA 88.1s linear infinite}")
 css.append(f"@keyframes bangA{{0%{{opacity:0;transform:scale(.5)}}{pct(BANG_ON):.3f}%{{opacity:0;transform:scale(.5)}}{pct(BANG_ON + 0.18):.3f}%{{opacity:1;transform:scale(1.15)}}{pct(BANG_ON + 0.36):.3f}%{{opacity:1;transform:scale(1)}}{pct(WAIT_END):.3f}%{{opacity:1;transform:scale(1)}}{pct(WAIT_END + 0.3):.3f}%{{opacity:0;transform:scale(1)}}100%{{opacity:0}}}}")
 css.append(".gbob{animation:gbob 1.6s ease-in-out infinite alternate}")
 css.append("@keyframes gbob{from{transform:translateY(0px)}to{transform:translateY(-2px)}}")
