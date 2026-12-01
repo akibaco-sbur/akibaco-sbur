@@ -1,0 +1,33 @@
+name: Rotate night grove
+
+on:
+  schedule:
+    - cron: "23 3 * * *" # 12:23 JST daily (GitHub may delay schedule runs)
+  workflow_dispatch:
+    inputs:
+      variant:
+        description: "Force variant 1-4 (empty = random)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  rotate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pick a variant and swap the night SVG
+        run: |
+          v="${{ inputs.variant }}"
+          if [ -z "$v" ]; then v=$((RANDOM % 4 + 1)); fi
+          echo "Using variant $v"
+          cp "ginkgo-night-v${v}.svg" ginkgo-night.svg
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add ginkgo-night.svg
+          git diff --cached --quiet || git commit -m "Rotate night grove variant"
+          git push
